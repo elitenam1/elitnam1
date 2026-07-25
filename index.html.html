@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>역학적 에너지 전환 수행평가 사전 활동</title>
+    <style>
+        /* Notion Style Reset & Fonts */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #ffffff;
+            color: #37352f;
+        }
+
+        /* Sidebar Styling (Notion Style) */
+        aside {
+            width: 250px;
+            background-color: #f7f6f3;
+            border-right: 1px solid #e9e9e7;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 12px;
+            user-select: none;
+        }
+
+        .sidebar-header {
+            font-size: 14px;
+            font-weight: 600;
+            color: #37352f;
+            padding: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #5a5a55;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background-color: #eeeeec;
+            color: #37352f;
+        }
+
+        .nav-item.active {
+            background-color: #e8e7e3;
+            color: #37352f;
+            font-weight: 600;
+        }
+
+        /* Main Content Styling */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 48px 96px;
+        }
+
+        .page {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Typography & Notion Callouts */
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e9e9e7;
+            padding-bottom: 6px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #37352f;
+        }
+
+        .callout {
+            background-color: #f1f1ef;
+            border-radius: 4px;
+            padding: 16px;
+            margin: 16px 0;
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .callout-icon {
+            font-size: 18px;
+        }
+
+        /* Buttons & Forms */
+        .btn {
+            background-color: #2eaadc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.15s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #0082b2;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #5a5a55;
+        }
+
+        input[type="text"], input[type="file"], select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e9e9e7;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            background: #fdfdfd;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2eaadc;
+            background: #ffffff;
+        }
+
+        /* Table (Dashboard & Submission List) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #e9e9e7;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f7f6f3;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+
+        .thumbnail {
+            max-width: 80px;
+            max-height: 60px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 왼쪽 사이드바 (Notion 메뉴 형태) -->
+    <aside>
+        <div class="sidebar-header">
+            <span>🏫</span> 중3 과학 수행평가
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" onclick="showPage('main')">
+                <span>🏠</span> 메인 페이지
+            </li>
+            <li class="nav-item" onclick="showPage('guide')">
+                <span>📖</span> 탐구 안내
+            </li>
+            <li class="nav-item" onclick="showPage('resources')">
+                <span>📁</span> 학습 자료실 (과제 제출)
+            </li>
+            <li class="nav-item" onclick="showPage('board')">
+                <span>📋</span> 제출 현황 게시판
+            </li>
+            <li class="nav-item" onclick="showPage('teacher')">
+                <span>🔒</span> 교사 대시보드
+            </li>
+        </ul>
+    </aside>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main>
+
+        <!-- 1. 메인 페이지 -->
+        <section id="main" class="page active">
+            <h1>역학적에너지 수행평가 전 활동</h1>
+            <div class="callout">
+                <span class="callout-icon">💡</span>
+                <div>
+                    <strong>환영합니다!</strong><br>
+                    본 사이트는 중학교 3학년 과학 [역학적 에너지 전환과 보존] 수행평가를 위한 사전 수업 공간입니다.
+                    사이드바 메뉴를 활용하여 안내사항을 숙지하고 과제를 제출해 주세요.
+                </div>
+            </div>
+
+            <h2>수행평가 개요</h2>
+            <p><strong>주제:</strong> 롤러코스터 웹앱을 이용한 역학적 에너지 전환 분석</p>
+            <p><strong>대상:</strong> 중학교 3학년</p>
+            <p><strong>일정:</strong> 수행평가 1주일 전 사전 수업 진행</p>
+            
+            <div style="margin-top: 24px;">
+                <button class="btn" onclick="showPage('guide')">탐구 안내 보러가기 →</button>
+            </div>
+        </section>
+
+        <!-- 2. 탐구 안내 -->
+        <section id="guide" class="page">
+            <h1>탐구 안내</h1>
+            <p>수업 시간에 진행할 역학적 에너지 전환 웹앱 실습 안내입니다.</p>
+
+            <div class="callout">
+                <span class="callout-icon">📌</span>
+                <div>
+                    수업시간 동안 웹앱을 사용해 조건에 맞는 롤러코스터 화면을 만들고, **결과 화면을 캡쳐**하여 학습 자료실에 제출하세요.
+                </div>
+            </div>
+
+            <h2>실습 단계</h2>
+            <p>1. 아래 [웹앱 바로가기] 버튼을 눌러 시뮬레이션을 실행합니다.</p>
+            <p>2. 위치 에너지와 운동 에너지가 상호 전환되는 지점을 확인합니다.</p>
+            <p>3. 특정 조건(예: 최고점, 최저점, 속력이 최대가 되는 지점)에 맞게 롤러코스터를 설정하고 화면을 캡쳐합니다.</p>
+            <p>4. 캡쳐한 이미지를 <strong>[학습 자료실]</strong> 메뉴에서 작성하여 제출합니다.</p>
+
+            <div style="margin-top: 20px;">
+                <!-- 실제 사용하는 웹앱 URL로 변경 가능 -->
+                <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_all.html?language=ko" target="_blank" class="btn">
+                    🚀 역학적 에너지 웹앱 실행하기
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. 학습 자료실 (과제 업로드) -->
+        <section id="resources" class="page">
+            <h1>학습 자료실 (과제 제출)</h1>
+            <p>웹앱에서 캡쳐한 롤러코스터 실행 화면을 아래 폼에 등록해 주세요.</p>
+
+            <form id="uploadForm" onsubmit="handleUpload(event)" style="margin-top: 20px; max-width: 500px;">
+                <div class="form-group">
+                    <label for="studentId">학번 (예: 30101)</label>
+                    <input type="text" id="studentId" required placeholder="학번 5자리를 입력하세요">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">이름</label>
+                    <input type="text" id="studentName" required placeholder="이름을 입력하세요">
+                </div>
+
+                <div class="form-group">
+                    <label for="captureFile">캡쳐 사진 첨부</label>
+                    <input type="file" id="captureFile" accept="image/*" required>
+                </div>
+
+                <button type="submit" class="btn">과제 제출하기</button>
+            </form>
+        </section>
+
+        <!-- 4. 학번 이름 게시판 -->
+        <section id="board" class="page">
+            <h1>제출 현황 게시판</h1>
+            <p>학생들이 제출한 과제 목록입니다.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>학번</th>
+                        <th>이름</th>
+                        <th>캡쳐 이미지</th>
+                        <th>제출 상태</th>
+                    </tr>
+                </thead>
+                <tbody id="boardTableBody">
+                    <!-- 예시 데이터 -->
+                    <tr>
+                        <td>30101</td>
+                        <td>홍길동</td>
+                        <td><span style="color: #888; font-size: 12px;">(제출 완료)</span></td>
+                        <td><span class="status-badge">제출 완료</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. 교사 전용 대시보드 -->
+        <section id="teacher" class="page">
+            <h1>교사 전용 대시보드</h1>
+            <p>학생들의 과제 제출 현황을 한눈에 확인하고 평가를 관리합니다.</p>
+
+            <div class="callout">
+                <span class="callout-icon">🔒</span>
+                <div>
+                    총 제출 인원: <strong id="totalCount">1</strong>명
+                </div>
+            </div>
+
+            <h2>전체 제출 목록</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>학번</th>
+                        <th>이름</th>
+                        <th>제출 이미지 미리보기</th>
+                        <th>제출 시간</th>
+                    </tr>
+                </thead>
+                <tbody id="teacherTableBody">
+                    <tr>
+                        <td>30101</td>
+                        <td>홍길동</td>
+                        <td>예시 이미지</td>
+                        <td>2026-07-25 10:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script>
+        // 페이지 전환 함수
+        function showPage(pageId) {
+            // 모든 페이지 숨기기
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // 모든 메뉴 하이라이트 해제
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // 선택한 페이지 및 메뉴 활성화
+            document.getElementById(pageId).classList.add('active');
+            
+            // 클릭된 사이드바 버튼 활성화 상태 표시
+            event.currentTarget.classList.add('active');
+        }
+
+        // 과제 제출 처리 (가상 로직)
+        const submissions = [
+            { id: '30101', name: '홍길동', imgUrl: '', time: '2026-07-25 10:00' }
+        ];
+
+        function handleUpload(e) {
+            e.preventDefault();
+
+            const studentId = document.getElementById('studentId').value;
+            const studentName = document.getElementById('studentName').value;
+            const fileInput = document.getElementById('captureFile');
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imgUrl = event.target.result;
+                    const now = new Date().toLocaleString('ko-KR');
+
+                    // 데이터 추가
+                    submissions.push({
+                        id: studentId,
+                        name: studentName,
+                        imgUrl: imgUrl,
+                        time: now
+                    });
+
+                    // 화면 업데이트 및 이동
+                    updateTables();
+                    alert(`${studentName} 학생, 과제 제출이 완료되었습니다!`);
+                    
+                    // 폼 초기화
+                    document.getElementById('uploadForm').reset();
+                    
+                    // 게시판으로 이동
+                    showPage('board');
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+
+        // 테이블 동적 업데이트
+        function updateTables() {
+            const boardBody = document.getElementById('boardTableBody');
+            const teacherBody = document.getElementById('teacherTableBody');
+            
+            boardBody.innerHTML = '';
+            teacherBody.innerHTML = '';
+
+            submissions.forEach(sub => {
+                // 학생 게시판
+                const boardRow = `
+                    <tr>
+                        <td>${sub.id}</td>
+                        <td>${sub.name}</td>
+                        <td>${sub.imgUrl ? `<img src="${sub.imgUrl}" class="thumbnail" alt="캡쳐본">` : '(이미지 있음)'}</td>
+                        <td><span class="status-badge">제출 완료</span></td>
+                    </tr>
+                `;
+                boardBody.innerHTML += boardRow;
+
+                // 교사 대시보드
+                const teacherRow = `
+                    <tr>
+                        <td>${sub.id}</td>
+                        <td>${sub.name}</td>
+                        <td>${sub.imgUrl ? `<img src="${sub.imgUrl}" class="thumbnail" alt="캡쳐본">` : '없음'}</td>
+                        <td>${sub.time}</td>
+                    </tr>
+                `;
+                teacherBody.innerHTML += teacherRow;
+            });
+
+            document.getElementById('totalCount').innerText = submissions.length;
+        }
+
+        // 초기 테이블 로드
+        updateTables();
+    </script>
+</body>
+</html>
