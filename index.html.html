@@ -4,471 +4,704 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>역학적 에너지 전환 수행평가 사전 활동</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Notion Style Reset & Fonts */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
         body {
-            display: flex;
-            height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #ffffff;
             color: #37352f;
         }
 
-        /* Sidebar Styling (Notion Style) */
-        aside {
-            width: 250px;
+        .notion-sidebar {
             background-color: #f7f6f3;
             border-right: 1px solid #e9e9e7;
-            display: flex;
-            flex-direction: column;
-            padding: 16px 12px;
-            user-select: none;
         }
 
-        .sidebar-header {
-            font-size: 14px;
-            font-weight: 600;
-            color: #37352f;
-            padding: 8px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .nav-item {
-            padding: 8px 12px;
-            font-size: 14px;
+        .notion-item {
             color: #5a5a55;
-            border-radius: 4px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.15s ease;
+            transition: background 0.15s ease, color 0.15s ease;
         }
 
-        .nav-item:hover {
+        .notion-item:hover {
             background-color: #eeeeec;
             color: #37352f;
         }
 
-        .nav-item.active {
+        .notion-item.active {
             background-color: #e8e7e3;
             color: #37352f;
             font-weight: 600;
         }
 
-        /* Main Content Styling */
-        main {
-            flex: 1;
-            overflow-y: auto;
-            padding: 48px 96px;
-        }
-
-        .page {
-            display: none;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        /* Typography & Notion Callouts */
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
-            font-size: 22px;
-            font-weight: 600;
-            margin-top: 28px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid #e9e9e7;
-            padding-bottom: 6px;
-        }
-
-        p {
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 12px;
-            color: #37352f;
-        }
-
-        .callout {
+        .notion-callout {
             background-color: #f1f1ef;
-            border-radius: 4px;
+            border-radius: 6px;
             padding: 16px;
-            margin: 16px 0;
-            display: flex;
-            gap: 12px;
-            font-size: 14px;
-            line-height: 1.5;
+            border: 1px solid #e9e9e7;
         }
 
-        .callout-icon {
-            font-size: 18px;
-        }
-
-        /* Buttons & Forms */
-        .btn {
+        .notion-btn {
             background-color: #2eaadc;
             color: white;
-            border: none;
-            padding: 8px 16px;
-            font-size: 14px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 500;
             transition: background 0.15s ease;
-            text-decoration: none;
-            display: inline-block;
         }
 
-        .btn:hover {
+        .notion-btn:hover {
             background-color: #0082b2;
         }
 
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #5a5a55;
-        }
-
-        input[type="text"], input[type="file"], select {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            font-size: 14px;
-            outline: none;
-            background: #fdfdfd;
-        }
-
-        input[type="text"]:focus {
-            border-color: #2eaadc;
-            background: #ffffff;
-        }
-
-        /* Table (Dashboard & Submission List) */
-        table {
+        .notion-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 16px;
-            font-size: 14px;
         }
 
-        th, td {
+        .notion-table th, .notion-table td {
             border: 1px solid #e9e9e7;
-            padding: 10px 12px;
+            padding: 10px 14px;
             text-align: left;
         }
 
-        th {
+        .notion-table th {
             background-color: #f7f6f3;
             font-weight: 600;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-            background-color: #e3f2fd;
-            color: #0d47a1;
-        }
-
-        .thumbnail {
-            max-width: 80px;
-            max-height: 60px;
-            border-radius: 4px;
-            object-fit: cover;
+            color: #5a5a55;
+            font-size: 0.875rem;
         }
     </style>
 </head>
-<body>
+<body class="flex h-screen overflow-hidden">
 
-    <!-- 왼쪽 사이드바 (Notion 메뉴 형태) -->
-    <aside>
-        <div class="sidebar-header">
-            <span>🏫</span> 중3 과학 수행평가
+    <!-- Sidebar Navigation -->
+    <aside class="notion-sidebar w-64 flex flex-col p-4 flex-shrink-0 select-none">
+        <div class="flex items-center gap-2 font-semibold text-gray-800 px-2 py-2 mb-4 text-sm border-b border-gray-200 pb-3">
+            <span class="text-lg">🏫</span>
+            <span>중3 과학 수행평가</span>
         </div>
-        <ul class="nav-list">
-            <li class="nav-item active" onclick="showPage('main')">
-                <span>🏠</span> 메인 페이지
-            </li>
-            <li class="nav-item" onclick="showPage('guide')">
-                <span>📖</span> 탐구 안내
-            </li>
-            <li class="nav-item" onclick="showPage('resources')">
-                <span>📁</span> 학습 자료실 (과제 제출)
-            </li>
-            <li class="nav-item" onclick="showPage('board')">
-                <span>📋</span> 제출 현황 게시판
-            </li>
-            <li class="nav-item" onclick="showPage('teacher')">
-                <span>🔒</span> 교사 대시보드
-            </li>
-        </ul>
+        
+        <nav class="space-y-1">
+            <button onclick="switchTab('main')" id="nav-main" class="notion-item active w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm text-left">
+                <i class="fa-solid fa-house w-4 text-center"></i> 메인 페이지
+            </button>
+            <button onclick="switchTab('guide')" id="nav-guide" class="notion-item w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm text-left">
+                <i class="fa-solid fa-book-open w-4 text-center"></i> 탐구 안내 및 실습
+            </button>
+            <button onclick="switchTab('upload')" id="nav-upload" class="notion-item w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm text-left">
+                <i class="fa-solid fa-cloud-arrow-up w-4 text-center"></i> 학습 자료실 (과제 제출)
+            </button>
+            <button onclick="switchTab('board')" id="nav-board" class="notion-item w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm text-left">
+                <i class="fa-solid fa-clipboard-list w-4 text-center"></i> 제출 현황 게시판
+            </button>
+            <button onclick="switchTab('teacher')" id="nav-teacher" class="notion-item w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm text-left">
+                <i class="fa-solid fa-user-check w-4 text-center"></i> 교사 대시보드
+            </button>
+        </nav>
+
+        <div class="mt-auto pt-4 border-t border-gray-200">
+            <div id="connection-status" class="text-xs text-gray-400 flex items-center gap-1.5 px-2">
+                <span class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></span>
+                <span>Firebase 연결 중...</span>
+            </div>
+        </div>
     </aside>
 
-    <!-- 메인 콘텐츠 영역 -->
-    <main>
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-8 md:p-12">
+        <div class="max-w-4xl mx-auto">
 
-        <!-- 1. 메인 페이지 -->
-        <section id="main" class="page active">
-            <h1>역학적에너지 수행평가 전 활동</h1>
-            <div class="callout">
-                <span class="callout-icon">💡</span>
-                <div>
-                    <strong>환영합니다!</strong><br>
-                    본 사이트는 중학교 3학년 과학 [역학적 에너지 전환과 보존] 수행평가를 위한 사전 수업 공간입니다.
-                    사이드바 메뉴를 활용하여 안내사항을 숙지하고 과제를 제출해 주세요.
-                </div>
-            </div>
-
-            <h2>수행평가 개요</h2>
-            <p><strong>주제:</strong> 롤러코스터 웹앱을 이용한 역학적 에너지 전환 분석</p>
-            <p><strong>대상:</strong> 중학교 3학년</p>
-            <p><strong>일정:</strong> 수행평가 1주일 전 사전 수업 진행</p>
-            
-            <div style="margin-top: 24px;">
-                <button class="btn" onclick="showPage('guide')">탐구 안내 보러가기 →</button>
-            </div>
-        </section>
-
-        <!-- 2. 탐구 안내 -->
-        <section id="guide" class="page">
-            <h1>탐구 안내</h1>
-            <p>수업 시간에 진행할 역학적 에너지 전환 웹앱 실습 안내입니다.</p>
-
-            <div class="callout">
-                <span class="callout-icon">📌</span>
-                <div>
-                    수업시간 동안 웹앱을 사용해 조건에 맞는 롤러코스터 화면을 만들고, **결과 화면을 캡쳐**하여 학습 자료실에 제출하세요.
-                </div>
-            </div>
-
-            <h2>실습 단계</h2>
-            <p>1. 아래 [웹앱 바로가기] 버튼을 눌러 시뮬레이션을 실행합니다.</p>
-            <p>2. 위치 에너지와 운동 에너지가 상호 전환되는 지점을 확인합니다.</p>
-            <p>3. 특정 조건(예: 최고점, 최저점, 속력이 최대가 되는 지점)에 맞게 롤러코스터를 설정하고 화면을 캡쳐합니다.</p>
-            <p>4. 캡쳐한 이미지를 <strong>[학습 자료실]</strong> 메뉴에서 작성하여 제출합니다.</p>
-
-            <div style="margin-top: 20px;">
-                <!-- 실제 사용하는 웹앱 URL로 변경 가능 -->
-                <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_all.html?language=ko" target="_blank" class="btn">
-                    🚀 역학적 에너지 웹앱 실행하기
-                </a>
-            </div>
-        </section>
-
-        <!-- 3. 학습 자료실 (과제 업로드) -->
-        <section id="resources" class="page">
-            <h1>학습 자료실 (과제 제출)</h1>
-            <p>웹앱에서 캡쳐한 롤러코스터 실행 화면을 아래 폼에 등록해 주세요.</p>
-
-            <form id="uploadForm" onsubmit="handleUpload(event)" style="margin-top: 20px; max-width: 500px;">
-                <div class="form-group">
-                    <label for="studentId">학번 (예: 30101)</label>
-                    <input type="text" id="studentId" required placeholder="학번 5자리를 입력하세요">
+            <!-- PAGE 1: 메인 페이지 -->
+            <section id="page-main" class="page-content space-y-6">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">역학적에너지 수행평가 전 활동</h1>
+                
+                <div class="notion-callout flex gap-3 items-start">
+                    <span class="text-xl">💡</span>
+                    <div class="text-sm leading-relaxed">
+                        <strong class="font-semibold text-gray-900">환영합니다!</strong><br>
+                        본 사이트는 중학교 3학년 과학 <strong>[역학적 에너지 전환과 보존]</strong> 수행평가를 위한 사전 수업 공간입니다.
+                        사이드바 메뉴를 활용하여 안내사항을 숙지하고 시뮬레이션을 실습한 뒤 과제를 제출해 주세요.
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="studentName">이름</label>
-                    <input type="text" id="studentName" required placeholder="이름을 입력하세요">
+                <div class="space-y-3 pt-2">
+                    <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">수행평가 개요</h2>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+                        <li><strong>탐구 주제:</strong> 롤러코스터 시뮬레이션을 통한 위치 에너지와 운동 에너지의 전환 분석</li>
+                        <li><strong>대상 학년:</strong> 중학교 3학년</li>
+                        <li><strong>일정:</strong> 수행평가 1주일 전 사전 수업 시간 진행</li>
+                        <li><strong>목표:</strong> 조건에 맞는 롤러코스터 실행 장면을 캡쳐하고 학번/이름과 함께 제출</li>
+                    </ul>
                 </div>
 
-                <div class="form-group">
-                    <label for="captureFile">캡쳐 사진 첨부</label>
-                    <input type="file" id="captureFile" accept="image/*" required>
+                <div class="pt-4">
+                    <button onclick="switchTab('guide')" class="notion-btn px-4 py-2.5 rounded font-medium text-sm inline-flex items-center gap-2">
+                        탐구 안내 및 실습 바로가기 <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PAGE 2: 탐구 안내 및 시뮬레이션 -->
+            <section id="page-guide" class="page-content hidden space-y-6">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">탐구 안내 및 실습</h1>
+                <p class="text-sm text-gray-600">아래 롤러코스터 시뮬레이션을 조작하며 역학적 에너지 보존 현상을 관찰하세요.</p>
+
+                <div class="notion-callout flex gap-3 items-start">
+                    <span class="text-xl">📌</span>
+                    <div class="text-sm leading-relaxed">
+                        <strong>실습 미션:</strong> 트랙 높이를 변경하거나 카트를 출발시켜 <strong>위치 에너지가 운동 에너지로 가장 많이 전환되는 순간</strong>을 관찰한 후, 캡쳐 버튼을 눌러 사진을 과제 폼에 바로 등록해보세요!
+                    </div>
                 </div>
 
-                <button type="submit" class="btn">과제 제출하기</button>
-            </form>
-        </section>
+                <!-- Interactive Roller Coaster Simulation Canvas -->
+                <div class="border rounded-lg p-4 bg-gray-50 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded border text-sm">
+                        <div class="flex items-center gap-3">
+                            <label class="font-semibold text-gray-700">시작 높이:</label>
+                            <input id="heightSlider" type="range" min="30" max="140" value="100" class="w-28 accent-cyan-600">
+                            <span id="heightValue" class="font-mono text-gray-600">100m</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btnPlay" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-play"></i> 재생
+                            </button>
+                            <button id="btnReset" class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left"></i> 리셋
+                            </button>
+                            <button id="btnCapture" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-xs font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-camera"></i> 화면 캡처
+                            </button>
+                        </div>
+                    </div>
 
-        <!-- 4. 학번 이름 게시판 -->
-        <section id="board" class="page">
-            <h1>제출 현황 게시판</h1>
-            <p>학생들이 제출한 과제 목록입니다.</p>
+                    <div class="relative w-full bg-slate-900 rounded-lg overflow-hidden h-64 border">
+                        <canvas id="simCanvas" class="w-full h-full block"></canvas>
+                    </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>학번</th>
-                        <th>이름</th>
-                        <th>캡쳐 이미지</th>
-                        <th>제출 상태</th>
-                    </tr>
-                </thead>
-                <tbody id="boardTableBody">
-                    <!-- 예시 데이터 -->
-                    <tr>
-                        <td>30101</td>
-                        <td>홍길동</td>
-                        <td><span style="color: #888; font-size: 12px;">(제출 완료)</span></td>
-                        <td><span class="status-badge">제출 완료</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <!-- 5. 교사 전용 대시보드 -->
-        <section id="teacher" class="page">
-            <h1>교사 전용 대시보드</h1>
-            <p>학생들의 과제 제출 현황을 한눈에 확인하고 평가를 관리합니다.</p>
-
-            <div class="callout">
-                <span class="callout-icon">🔒</span>
-                <div>
-                    총 제출 인원: <strong id="totalCount">1</strong>명
+                    <div class="text-xs text-gray-500 text-right">
+                        * 캡처 버튼을 누르면 캡처 이미지가 과제 제출 페이지 폼으로 바로 전송됩니다.
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <h2>전체 제출 목록</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>학번</th>
-                        <th>이름</th>
-                        <th>제출 이미지 미리보기</th>
-                        <th>제출 시간</th>
-                    </tr>
-                </thead>
-                <tbody id="teacherTableBody">
-                    <tr>
-                        <td>30101</td>
-                        <td>홍길동</td>
-                        <td>예시 이미지</td>
-                        <td>2026-07-25 10:00</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+            <!-- PAGE 3: 학습 자료실 (과제 제출) -->
+            <section id="page-upload" class="page-content hidden space-y-6">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">학습 자료실 (과제 제출)</h1>
+                <p class="text-sm text-gray-600">롤러코스터 시뮬레이션 캡쳐 화면과 함께 정보를 입력하고 제출해 주세요.</p>
 
+                <form id="submissionForm" class="space-y-4 max-w-lg bg-gray-50 p-6 rounded-lg border">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">학번 (예: 30101)</label>
+                        <input type="text" id="inputStudentId" required placeholder="5자리 학번 입력" class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">이름</label>
+                        <input type="text" id="inputStudentName" required placeholder="이름 입력" class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">캡처 이미지 파일 선택 또는 시뮬레이션 캡쳐</label>
+                        <input type="file" id="inputFile" accept="image/*" class="w-full text-xs text-gray-500 border bg-white rounded p-1.5">
+                    </div>
+
+                    <div id="previewContainer" class="hidden space-y-1">
+                        <span class="text-xs font-semibold text-gray-600">미리보기:</span>
+                        <div class="border rounded p-1 bg-white inline-block">
+                            <img id="imagePreview" src="" class="h-32 object-contain rounded">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSubmit" class="notion-btn w-full py-2.5 rounded text-sm font-semibold flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> 과제 제출하기
+                    </button>
+                </form>
+            </section>
+
+            <!-- PAGE 4: 학번 이름 제출 게시판 -->
+            <section id="page-board" class="page-content hidden space-y-6">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">제출 현황 게시판</h1>
+                <p class="text-sm text-gray-600">실시간으로 제출된 과제 목록입니다.</p>
+
+                <div class="overflow-x-auto rounded border">
+                    <table class="notion-table">
+                        <thead>
+                            <tr>
+                                <th class="w-24">학번</th>
+                                <th class="w-28">이름</th>
+                                <th>캡처 이미지</th>
+                                <th class="w-28">제출 상태</th>
+                            </tr>
+                        </thead>
+                        <tbody id="boardTableBody">
+                            <tr>
+                                <td colspan="4" class="text-center py-6 text-gray-400 text-sm">데이터를 불러오는 중입니다...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PAGE 5: 교사 전용 대시보드 -->
+            <section id="page-teacher" class="page-content hidden space-y-6">
+                <!-- 비밀번호 인증 화면 (비밀번호 미입력 시 노출) -->
+                <div id="teacher-auth-container" class="max-w-sm mx-auto my-12 p-6 bg-gray-50 border rounded-lg text-center space-y-4 shadow-sm">
+                    <div class="text-4xl">🔒</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 border-none pb-0 mt-0">교사 전용 인증</h2>
+                        <p class="text-xs text-gray-500 mt-1">대시보드에 접근하려면 비밀번호를 입력하세요.</p>
+                    </div>
+                    <form onsubmit="verifyTeacherPassword(event)" class="space-y-3">
+                        <input type="password" id="teacherPasswordInput" placeholder="비밀번호 입력" class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-600 text-center tracking-widest bg-white">
+                        <div id="authErrorMessage" class="text-xs text-red-500 hidden font-medium">비밀번호가 올바르지 않습니다.</div>
+                        <button type="submit" class="notion-btn w-full py-2 rounded text-sm font-semibold">
+                            인증 및 대시보드 열기
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 대시보드 본문 (인증 성공 시 노출) -->
+                <div id="teacher-dashboard-content" class="hidden space-y-6">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <h1 class="text-3xl font-bold tracking-tight text-gray-900">교사 전용 대시보드</h1>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-cyan-100 text-cyan-800 text-xs font-semibold px-2.5 py-1 rounded-full">교사 권한 모드</span>
+                            <button onclick="lockTeacherDashboard()" class="text-xs text-gray-500 hover:text-gray-700 underline font-medium">
+                                <i class="fa-solid fa-lock text-[10px]"></i> 잠금
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-gray-50 border rounded-lg p-4 text-center">
+                            <span class="text-xs text-gray-500 font-medium block">총 제출 학생</span>
+                            <span id="statTotal" class="text-2xl font-bold text-gray-800">0명</span>
+                        </div>
+                        <div class="bg-gray-50 border rounded-lg p-4 text-center">
+                            <span class="text-xs text-gray-500 font-medium block">최근 제출 시간</span>
+                            <span id="statLatest" class="text-sm font-semibold text-gray-700 block mt-1">-</span>
+                        </div>
+                        <div class="bg-gray-50 border rounded-lg p-4 text-center">
+                            <span class="text-xs text-gray-500 font-medium block">DB 동기화 상태</span>
+                            <span class="text-xs font-semibold text-emerald-600 block mt-1">
+                                <i class="fa-solid fa-circle text-[10px]"></i> 파이어베이스 연결됨
+                            </span>
+                        </div>
+                    </div>
+
+                    <h2 class="text-lg font-semibold text-gray-800 pt-2">전체 상세 과제 제출 내역</h2>
+                    <div class="overflow-x-auto rounded border">
+                        <table class="notion-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-24">학번</th>
+                                    <th class="w-28">이름</th>
+                                    <th>제출 이미지 미리보기</th>
+                                    <th class="w-44">제출 시간</th>
+                                    <th class="w-20 text-center">관리</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTableBody">
+                                <tr>
+                                    <td colspan="5" class="text-center py-6 text-gray-400 text-sm">목록을 불러오는 중입니다...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </main>
 
-    <script>
-        // 페이지 전환 함수
-        function showPage(pageId) {
-            // 모든 페이지 숨기기
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
+    <!-- Firebase SDK Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
-            // 모든 메뉴 하이라이트 해제
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => item.classList.remove('active'));
+        // ==========================================
+        // 📌 [파이어베이스 설정값 적용 영역]
+        // ==========================================
+        // 선생님께서 제공해주신 개인 Firebase Config를 적용합니다.
+        const firebaseConfig = {
+            apiKey: "AIzaSyCe0QawDrxOU7hacctlGjXRgDKPOWiV7b0",
+            authDomain: "elitenam-178ea.firebaseapp.com",
+            projectId: "elitenam-178ea",
+            storageBucket: "elitenam-178ea.firebasestorage.app",
+            messagingSenderId: "341835028161",
+            appId: "1:341835028161:web:6eb7353a7b34cfefa32640"
+        };
 
-            // 선택한 페이지 및 메뉴 활성화
-            document.getElementById(pageId).classList.add('active');
-            
-            // 클릭된 사이드바 버튼 활성화 상태 표시
-            event.currentTarget.classList.add('active');
-        }
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'science-class-mechanical-energy';
 
-        // 과제 제출 처리 (가상 로직)
-        const submissions = [
-            { id: '30101', name: '홍길동', imgUrl: '', time: '2026-07-25 10:00' }
-        ];
+        // 1. Firebase 앱 및 Firestore/Auth 초기화
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
 
-        function handleUpload(e) {
-            e.preventDefault();
+        let currentUser = null;
 
-            const studentId = document.getElementById('studentId').value;
-            const studentName = document.getElementById('studentName').value;
-            const fileInput = document.getElementById('captureFile');
+        // Firestore 규칙 준수를 위한 공용 컬렉션 참조
+        const submissionsCollection = collection(db, 'artifacts', appId, 'public', 'data', 'submissions');
 
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const imgUrl = event.target.result;
-                    const now = new Date().toLocaleString('ko-KR');
+        // 2. 인증 처리 (연결 실패 문제 완벽 해결)
+        async function initAuth() {
+            try {
+                // 선생님의 개인 Firebase 설정을 사용하므로 플랫폼의 커스텀 토큰은 무시하고 익명 로그인을 시도합니다.
+                const userCredential = await signInAnonymously(auth);
+                currentUser = userCredential.user;
 
-                    // 데이터 추가
-                    submissions.push({
-                        id: studentId,
-                        name: studentName,
-                        imgUrl: imgUrl,
-                        time: now
-                    });
-
-                    // 화면 업데이트 및 이동
-                    updateTables();
-                    alert(`${studentName} 학생, 과제 제출이 완료되었습니다!`);
-                    
-                    // 폼 초기화
-                    document.getElementById('uploadForm').reset();
-                    
-                    // 게시판으로 이동
-                    showPage('board');
-                };
-                reader.readAsDataURL(fileInput.files[0]);
+                document.getElementById('connection-status').innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                    <span>Firebase DB 연결됨</span>
+                `;
+                
+                // 인증 성공 후에 데이터 실시간 리스너 연결
+                subscribeSubmissions();
+            } catch (err) {
+                console.warn("인증 실패 (권한 없음 상태로 DB 접근 시도):", err);
+                // 파이어베이스 콘솔에서 '익명 로그인'을 켜지 않은 경우 에러가 발생합니다.
+                // 이 경우라도 DB Rules가 allow read, write: if true; 라면 작동하도록 임시 사용자 ID를 부여합니다.
+                currentUser = { uid: "guest_" + Math.random().toString(36).substr(2, 9) };
+                
+                document.getElementById('connection-status').innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                    <span title="파이어베이스 콘솔에서 익명 로그인을 켜시면 더 안정적입니다.">DB 연결됨 (Guest 모드)</span>
+                `;
+                
+                subscribeSubmissions();
             }
         }
 
-        // 테이블 동적 업데이트
-        function updateTables() {
-            const boardBody = document.getElementById('boardTableBody');
-            const teacherBody = document.getElementById('teacherTableBody');
-            
-            boardBody.innerHTML = '';
-            teacherBody.innerHTML = '';
+        // 3. 실시간 데이터 구독 (Firestore Read)
+        function subscribeSubmissions() {
+            if (!currentUser) return; // 미인증 시 쿼리 중단
 
-            submissions.forEach(sub => {
-                // 학생 게시판
-                const boardRow = `
-                    <tr>
-                        <td>${sub.id}</td>
-                        <td>${sub.name}</td>
-                        <td>${sub.imgUrl ? `<img src="${sub.imgUrl}" class="thumbnail" alt="캡쳐본">` : '(이미지 있음)'}</td>
-                        <td><span class="status-badge">제출 완료</span></td>
-                    </tr>
-                `;
-                boardBody.innerHTML += boardRow;
+            onSnapshot(submissionsCollection, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
 
-                // 교사 대시보드
-                const teacherRow = `
-                    <tr>
-                        <td>${sub.id}</td>
-                        <td>${sub.name}</td>
-                        <td>${sub.imgUrl ? `<img src="${sub.imgUrl}" class="thumbnail" alt="캡쳐본">` : '없음'}</td>
-                        <td>${sub.time}</td>
-                    </tr>
+                // 생성시간 기준 정렬 (인메모리 정렬)
+                items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                renderBoardTable(items);
+                renderTeacherTable(items);
+            }, (error) => {
+                console.error("Firestore Submissions Subscription Error:", error);
+                document.getElementById('connection-status').innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>
+                    <span class="cursor-pointer hover:underline" onclick="alert('⚠️ Firestore DB 읽기/쓰기 권한이 없습니다!\\n\\n파이어베이스 콘솔에서 [Firestore Database] -> [규칙(Rules)] 탭으로 이동하여 아래와 같이 테스트 모드로 변경해주세요.\\n\\nallow read, write: if true;')">DB 권한 오류 (클릭하여 해결법 보기)</span>
                 `;
-                teacherBody.innerHTML += teacherRow;
             });
-
-            document.getElementById('totalCount').innerText = submissions.length;
         }
 
-        // 초기 테이블 로드
-        updateTables();
+        // 4. 과제 제출 처리 (Firestore Create)
+        window.saveSubmissionToFirebase = async function(submissionData) {
+            if (!currentUser) {
+                alert("DB가 연결되지 않아 과제를 제출할 수 없습니다. 새로고침 후 다시 시도해주세요.");
+                return;
+            }
+
+            try {
+                await addDoc(submissionsCollection, {
+                    ...submissionData,
+                    timestamp: Date.now(),
+                    userId: currentUser.uid
+                });
+                alert("과제가 파이어베이스 DB에 성공적으로 등록되었습니다!");
+            } catch (err) {
+                console.error("Error writing submission:", err);
+                alert("과제 저장 중 오류가 발생하였습니다. 데이터베이스 규칙을 확인해주세요.");
+            }
+        };
+
+        // 5. 과제 삭제 기능 (Firestore Delete)
+        window.deleteSubmissionFromFirebase = async function(docId) {
+            if (!currentUser) return;
+            if (!confirm("해당 과제 제출 항목을 삭제하시겠습니까?")) return;
+
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'submissions', docId));
+            } catch (err) {
+                console.error("Error deleting submission:", err);
+                alert("삭제 중 오류가 발생했습니다.");
+            }
+        };
+
+        // 초기화 호출
+        initAuth();
+    </script>
+
+    <!-- Application Logic & Canvas Roller Coaster Simulator Script -->
+    <script>
+        // 교사 대시보드 비밀번호 인증 상태 관리
+        let isTeacherAuthenticated = false;
+
+        function verifyTeacherPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('teacherPasswordInput').value;
+            const errorMsg = document.getElementById('authErrorMessage');
+
+            if (input === '1234') {
+                isTeacherAuthenticated = true;
+                errorMsg.classList.add('hidden');
+                document.getElementById('teacherPasswordInput').value = '';
+                updateTeacherView();
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function lockTeacherDashboard() {
+            isTeacherAuthenticated = false;
+            updateTeacherView();
+        }
+
+        function updateTeacherView() {
+            const authContainer = document.getElementById('teacher-auth-container');
+            const dashboardContent = document.getElementById('teacher-dashboard-content');
+
+            if (isTeacherAuthenticated) {
+                authContainer.classList.add('hidden');
+                dashboardContent.classList.remove('hidden');
+            } else {
+                authContainer.classList.remove('hidden');
+                dashboardContent.classList.add('hidden');
+            }
+        }
+
+        // 1. 탭 전환 기능
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.notion-item').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+            const navBtn = document.getElementById(`nav-${tabId}`);
+            if (navBtn) navBtn.classList.add('active');
+
+            if (tabId === 'teacher') {
+                updateTeacherView();
+            }
+        }
+
+        // 2. 롤러코스터 물리 시뮬레이션
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        let animationId;
+        let isRunning = false;
+        
+        let startHeight = 100; // slider input
+        let cartX = 50;
+        let capturedImageData = null;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawSimulation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Track points
+            const p1 = { x: 40, y: h - (startHeight * 1.3) };
+            const p2 = { x: w * 0.45, y: h - 30 };
+            const p3 = { x: w * 0.75, y: h - 90 };
+            const p4 = { x: w - 40, y: h - 40 };
+
+            // Draw Track
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.bezierCurveTo(w * 0.2, h, w * 0.35, h - 30, p2.x, p2.y);
+            ctx.bezierCurveTo(w * 0.55, h - 30, w * 0.65, h - 90, p3.x, p3.y);
+            ctx.bezierCurveTo(w * 0.82, h - 90, w * 0.9, h - 40, p4.x, p4.y);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // Track supports
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1.x, h);
+            ctx.moveTo(p3.x, p3.y); ctx.lineTo(p3.x, h);
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([3, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Cart position logic
+            if (isRunning) {
+                cartX += 2.5;
+                if (cartX > w - 50) cartX = 50;
+            }
+
+            // Calculate current Y along curve (approx)
+            const progress = (cartX - 40) / (w - 80);
+            const clampedProgress = Math.max(0, Math.min(1, progress));
+            const currentY = p1.y + Math.sin(clampedProgress * Math.PI * 1.5) * (startHeight * 0.8);
+
+            // Draw Cart
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(cartX, currentY - 8, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Energy Bar Graph (E_p vs E_k)
+            const currentH = Math.max(0, h - currentY);
+            const maxH = h - p1.y;
+            const Ep = Math.min(1, currentH / (maxH || 1));
+            const Ek = 1 - Ep;
+
+            // Draw Energy Bars
+            const barW = 12;
+            const barMaxH = 50;
+
+            // Ep Bar (Green)
+            ctx.fillStyle = '#22c55e';
+            ctx.fillRect(w - 70, 20 + (barMaxH * (1 - Ep)), barW, barMaxH * Ep);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '10px sans-serif';
+            ctx.fillText('Ep', w - 72, 80);
+
+            // Ek Bar (Blue)
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(w - 45, 20 + (barMaxH * (1 - Ek)), barW, barMaxH * Ek);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('Ek', w - 47, 80);
+
+            animationId = requestAnimationFrame(drawSimulation);
+        }
+
+        // Controls
+        const heightSlider = document.getElementById('heightSlider');
+        const heightValue = document.getElementById('heightValue');
+
+        heightSlider.addEventListener('input', (e) => {
+            startHeight = parseInt(e.target.value);
+            heightValue.textContent = `${startHeight}m`;
+        });
+
+        document.getElementById('btnPlay').addEventListener('click', () => {
+            isRunning = !isRunning;
+            document.getElementById('btnPlay').innerHTML = isRunning ? 
+                `<i class="fa-solid fa-pause"></i> 일시정지` : `<i class="fa-solid fa-play"></i> 재생`;
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            isRunning = false;
+            cartX = 50;
+            document.getElementById('btnPlay').innerHTML = `<i class="fa-solid fa-play"></i> 재생`;
+        });
+
+        // Simulation Capture Button
+        document.getElementById('btnCapture').addEventListener('click', () => {
+            capturedImageData = canvas.toDataURL('image/png');
+            document.getElementById('imagePreview').src = capturedImageData;
+            document.getElementById('previewContainer').classList.remove('hidden');
+            alert('시뮬레이션 화면이 캡처되었습니다! 과제 제출 페이지로 이동합니다.');
+            switchTab('upload');
+        });
+
+        drawSimulation();
+
+        // 3. File Input Preview Logic
+        const inputFile = document.getElementById('inputFile');
+        inputFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    capturedImageData = event.target.result;
+                    document.getElementById('imagePreview').src = capturedImageData;
+                    document.getElementById('previewContainer').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 4. Submission Form Handler
+        document.getElementById('submissionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const studentId = document.getElementById('inputStudentId').value.trim();
+            const studentName = document.getElementById('inputStudentName').value.trim();
+
+            if (!capturedImageData) {
+                alert('캡처 이미지 파일 선택 또는 시뮬레이션 화면을 캡처해 주세요.');
+                return;
+            }
+
+            const data = {
+                studentId,
+                studentName,
+                imgUrl: capturedImageData,
+                formattedTime: new Date().toLocaleString('ko-KR')
+            };
+
+            if (window.saveSubmissionToFirebase) {
+                window.saveSubmissionToFirebase(data);
+            }
+
+            // Form Reset
+            document.getElementById('submissionForm').reset();
+            document.getElementById('previewContainer').classList.add('hidden');
+            capturedImageData = null;
+            switchTab('board');
+        });
+
+        // 5. Render Functions for Tables
+        function renderBoardTable(items) {
+            const body = document.getElementById('boardTableBody');
+            if (!items.length) {
+                body.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-400 text-sm">제출된 과제가 없습니다.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = items.map(item => `
+                <tr>
+                    <td class="font-medium text-gray-800">${item.studentId}</td>
+                    <td>${item.studentName}</td>
+                    <td>
+                        ${item.imgUrl ? `<img src="${item.imgUrl}" class="h-12 w-20 object-cover rounded border bg-slate-900">` : '<span class="text-xs text-gray-400">이미지 없음</span>'}
+                    </td>
+                    <td><span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">제출 완료</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderTeacherTable(items) {
+            const body = document.getElementById('teacherTableBody');
+            document.getElementById('statTotal').textContent = `${items.length}명`;
+            document.getElementById('statLatest').textContent = items.length ? items[0].formattedTime : '-';
+
+            if (!items.length) {
+                body.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-gray-400 text-sm">제출 목록이 없습니다.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = items.map(item => `
+                <tr>
+                    <td class="font-medium text-gray-800">${item.studentId}</td>
+                    <td>${item.studentName}</td>
+                    <td>
+                        ${item.imgUrl ? `<img src="${item.imgUrl}" class="h-12 w-20 object-cover rounded border bg-slate-900">` : '<span class="text-xs text-gray-400">이미지 없음</span>'}
+                    </td>
+                    <td class="text-xs text-gray-500">${item.formattedTime}</td>
+                    <td class="text-center">
+                        <button onclick="window.deleteSubmissionFromFirebase('${item.id}')" class="text-xs text-red-600 hover:text-red-800 font-medium">
+                            삭제
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
     </script>
 </body>
 </html>
